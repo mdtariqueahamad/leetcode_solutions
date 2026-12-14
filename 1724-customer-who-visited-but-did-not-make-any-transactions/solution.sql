@@ -1,0 +1,13 @@
+# Write your MySQL query statement below
+SELECT customer_id, COUNT(CUSTOMER_ID) AS count_NO_trans
+FROM VISITS
+WHERE VISIT_ID IN (
+    SELECT VISIT_ID
+    FROM VISITS
+
+    EXCEPT
+
+    SELECT VISIT_ID
+    FROM TRANSACTIONS
+)
+GROUP BY CUSTOMER_ID;
